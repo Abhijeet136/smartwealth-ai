@@ -1,0 +1,12 @@
+target/
+.idea/
+.vscode/
+*.iml
+*.log
+
+portfolio.json
+vector_store.json
+
+.env
+.env.*
+!.env.example

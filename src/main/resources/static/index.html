@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartWealth-AI | Personal Wealth Advisor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="nav-rail" aria-label="Primary navigation">
+            <button class="brand-mark" title="SmartWealth"><i data-lucide="landmark"></i></button>
+            <nav class="nav-actions">
+                <button class="nav-button active" title="Advisor" aria-label="Advisor"><i data-lucide="message-square-text"></i></button>
+                <button class="nav-button" title="Portfolio" aria-label="Portfolio"><i data-lucide="chart-no-axes-combined"></i></button>
+                <button class="nav-button" title="Documents" aria-label="Documents"><i data-lucide="files"></i></button>
+            </nav>
+            <button class="nav-button nav-bottom" title="Settings" aria-label="Settings"><i data-lucide="settings"></i></button>
+        </aside>
+
+        <aside class="portfolio-panel">
+            <header class="portfolio-header">
+                <div>
+                    <p class="eyebrow">Your workspace</p>
+                    <h1>Wealth overview</h1>
+                </div>
+                <button class="icon-button" id="refresh-portfolio" title="Refresh portfolio"><i data-lucide="refresh-cw"></i></button>
+            </header>
+
+            <section class="net-worth">
+                <div class="section-heading">
+                    <span>Net portfolio value</span>
+                    <span class="live-label"><span></span> Live</span>
+                </div>
+                <strong id="total-value">$0.00</strong>
+                <div class="balance-grid">
+                    <div><span>Cash</span><b id="cash-balance">$0.00</b></div>
+                    <div><span>Invested</span><b id="invested-value">$0.00</b></div>
+                </div>
+            </section>
+
+            <section class="holdings-section">
+                <div class="section-heading">
+                    <h2>Holdings</h2>
+                    <span id="holding-count">0 assets</span>
+                </div>
+                <div class="holdings-header">
+                    <span>Asset</span><span>Shares</span><span>Value</span>
+                </div>
+                <div id="holdings-list" class="holdings-list">
+                    <div class="no-holdings">No stock holdings yet.</div>
+                </div>
+            </section>
+
+            <section class="document-section">
+                <div class="section-heading">
+                    <h2>Knowledge</h2>
+                    <span>RAG</span>
+                </div>
+                <div class="upload-zone" id="upload-zone">
+                    <input type="file" id="file-input" accept=".txt,.md,.pdf" hidden>
+                    <div class="upload-icon"><i data-lucide="upload"></i></div>
+                    <div><b>Add documents</b><span>PDF, TXT or MD</span></div>
+                </div>
+                <div id="upload-status" class="upload-status"></div>
+                <ul id="uploaded-files-list"></ul>
+            </section>
+        </aside>
+
+        <main class="chat-workspace">
+            <header class="chat-header">
+                <div class="advisor-id">
+                    <div class="advisor-avatar"><i data-lucide="sparkles"></i></div>
+                    <div><h2>SmartWealth-AI</h2><p><span></span> Advisor online</p></div>
+                </div>
+                <div class="header-tools">
+                    <span class="model-label">Gemini</span>
+                    <button class="icon-button" id="clear-chat" title="Clear conversation"><i data-lucide="eraser"></i></button>
+                </div>
+            </header>
+
+            <section id="chat-messages" class="chat-messages" aria-live="polite">
+                <div class="message bot">
+                    <div class="message-avatar"><i data-lucide="sparkles"></i></div>
+                    <div class="message-text">
+                        <p>Good morning. I’m your SmartWealth advisor.</p>
+                        <p>I can review your portfolio, analyze uploaded documents, estimate growth, or execute a trade on your behalf.</p>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="chat-footer">
+                <div class="quick-prompts">
+                    <button class="quick-btn"><i data-lucide="wallet-cards"></i>Review my portfolio</button>
+                    <button class="quick-btn"><i data-lucide="candlestick-chart"></i>Compare AAPL and MSFT</button>
+                    <button class="quick-btn"><i data-lucide="calculator"></i>Project compound growth</button>
+                </div>
+                <form id="chat-form" class="chat-form">
+                    <button type="button" class="attach-button" id="chat-upload" title="Upload document"><i data-lucide="paperclip"></i></button>
+                    <input type="text" id="chat-input" placeholder="Ask about your financial plan..." autocomplete="off" required>
+                    <button type="submit" class="btn-send" title="Send message"><i data-lucide="arrow-up"></i></button>
+                </form>
+                <p class="disclaimer">AI guidance only. Review important financial decisions with a qualified professional.</p>
+            </footer>
+        </main>
+
+        <aside class="activity-panel">
+            <header class="activity-header">
+                <div><p class="eyebrow">Workspace</p><h2>Agent activity</h2></div>
+                <button class="icon-button" id="clear-logs" title="Clear activity"><i data-lucide="trash-2"></i></button>
+            </header>
+            <div class="activity-status">
+                <span class="status-icon"><i data-lucide="cpu"></i></span>
+                <div><b>Agent ready</b><span>Waiting for instructions</span></div>
+            </div>
+            <div id="logs-terminal" class="logs-terminal">
+                <div class="log-entry system">[SYSTEM] Workspace initialized</div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="app.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
